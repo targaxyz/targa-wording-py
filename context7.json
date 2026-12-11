@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "targa-wording",
+  "description": "Find the wording of scams and abuse in messages and profiles in Python: ten categories, five languages, weighted signal families and a small bundled model.",
+  "folders": [],
+  "excludeFolders": ["tests", "src/targa_wording/data"],
+  "excludeFiles": ["src/targa_wording/_unicode.json"],
+  "rules": [
+    "Import as `import targa_wording as tw`.",
+    "tw.find(text) returns targa_finding.Finding objects; match on finding.label and Reason.code, never on Reason.detail.",
+    "Act automatically only on Confidence.HIGH; send MEDIUM to review; treat LOW as a hint.",
+    "Use tw.find_fields for a profile's name, headline and bio so that signals in different fields count together.",
+    "tw.Options(model=False) gives the rules alone; the model is on by default.",
+    "Span.start and Span.end are code points: text[span.start:span.end] is what was written."
+  ]
+}

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "targa-wording"
+version = "0.1.0"
+description = "Find the wording of scams and abuse in messages and profiles (investment, job, romance, giveaway, marketplace, impersonation, phishing, adult, account sales, extortion) by weighing signal families, with a small trained model, in five languages."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT AND Unicode-3.0"
+license-files = ["LICENSE", "LICENSE-UNICODE"]
+authors = [{ name = "Targa" }]
+keywords = ["spam", "anti-spam", "scam", "fraud", "phishing", "moderation", "trust-safety", "content-moderation", "romance-scam", "investment-scam", "text-classification"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications :: Chat",
+    "Topic :: Security",
+    "Topic :: Text Processing :: Filters",
+    "Typing :: Typed",
+]
+dependencies = ["targa-finding>=0.1,<0.2", "targa-unmask>=0.2,<0.3"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://targa.dev/developers"
+Source = "https://github.com/targaxyz/targa-wording-py"
+Issues = "https://github.com/targaxyz/targa-wording-py/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/targa_wording"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE", "LICENSE-UNICODE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

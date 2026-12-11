@@ -1,0 +1,35 @@
+# targa-wording
+
+> Python library that finds the wording of scams and abuse in messages and profile texts, in English, Spanish, Portuguese, Russian and Chinese, in ten categories: investment, job, romance, giveaway, marketplace, impersonation, phishing, adult, account_sale, extortion. It scores combinations of 46 signal families (about 26,600 terms; "a sum per day", "asks for a code", "moves to a messenger") on unmasked text, with a small bundled linear model that moves findings by one level. Stays quiet on warnings, quotes, negations and honest posts. Returns targa_finding.Finding objects (label, value, span, confidence, reasons). Pure Python 3.10+, no NumPy, MIT. Install: `pip install targa-wording`. Import: `import targa_wording as tw`. Port of the Rust crate targa-wording with identical output.
+
+## When to use it
+
+- A chat app, dating app, job board, marketplace or comment section wants to hold, flag or rank messages and profiles that read like a scam.
+- You need wording found when written in new words or disguised letters, and explained with stable reason codes.
+
+It reads wording only: run targa-contacts, targa-links, targa-payments and targa-lookalike for the rest. LOW findings are hints, not verdicts.
+
+## API
+
+- `tw.find(text) -> list[Finding]`: one finding per category that fires, strongest first. Each: `kind` Kind.WORDING, `label` (the category), `value` (the terms that counted), `span` (code points: `text[span.start:span.end]`), `confidence` (LOW < MEDIUM < HIGH), `reasons` (`wording_<category>`, `signal_<family>`..., `quoted` / `warning_context`, `model_score`).
+- `tw.find_with(text, tw.Options(min_confidence=tw.Confidence.LOW, categories=(), model=True))`.
+- `tw.find_fields({"display_name": ..., "headline": ..., "bio": ...}, options=None)`: texts that belong together; each finding has `field`.
+- `tw.score(text) -> list[(category, score)]`, `tw.signals()`, `tw.lexicon_sizes()`, `tw.CATEGORIES`, `tw.MAX_TEXT`. `Finding.to_dict()` gives the Rust crate's JSON (UTF-8 byte offsets).
+
+## Examples
+
+```python
+import targa_wording as tw
+
+tw.find("Guaranteed 4% daily, DM me on telegram")[0].label     # 'investment'
+tw.find("Скинь пожалуйста код из смс")                        # impersonation
+tw.find_with(text, tw.Options(min_confidence="medium"))       # MEDIUM and HIGH only
+tw.find_with(text, tw.Options(model=False))                   # the rules alone
+```
+
+## Links
+
+- Source: https://github.com/targaxyz/targa-wording-py
+- Rust: https://github.com/targaxyz/targa-wording-rs
+- More open-source tools: https://targa.dev/developers
+- Built and used by Targa: https://targa.dev

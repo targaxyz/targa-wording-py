@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "$comment": "A category scores only when one of its anchors fires. Its score is the sum of the weights of the families that fire (each family once), one point for each anchor that fires twice in different words, and every bonus whose families all fire. low, medium and high are the lowest scores for each confidence; without one of the `needs` families a finding stays at low.",
+  "categories": {
+    "investment": {
+      "detail": "Wording of investment scams: promised returns, trading or crypto schemes, a mentor or manager who makes money for you.",
+      "anchors": ["returns", "rate", "multiplier", "trading", "mentor", "testimonial", "guarantee"],
+      "weights": {"returns": 2, "rate": 3, "multiplier": 3, "guarantee": 3, "trading": 1, "mentor": 1, "testimonial": 2, "crypto": 1, "earn": 1, "amount": 1, "urgency": 1, "secrecy": 1, "offplatform": 2, "pay_ask": 1, "link": 1, "link_word": 1, "honest_dev": -3, "honest_question": -3, "honest_job": -1, "honest_local": -3, "honest_service": -3, "reassurance": 1, "honest_debt": -3, "honest_joke": -2, "honest_disclaimer": -3},
+      "needs": ["rate", "multiplier", "guarantee", "testimonial", "offplatform", "pay_ask", "link", "urgency", "secrecy"],
+      "bonuses": [{"all": ["guarantee", "returns"], "points": 1}],
+      "thresholds": {"low": 4, "medium": 6, "high": 8}
+    },
+    "job": {
+      "detail": "Wording of job and task scams: easy pay for simple tasks, a fixed income from a phone, a recruiter who moves the talk elsewhere or asks for a fee.",
+      "anchors": ["job_offer", "easy_work", "task_pay"],
+      "weights": {"job_offer": 1, "easy_work": 2, "task_pay": 2, "earn": 1, "rate": 2, "amount": 1, "offplatform": 2, "pay_ask": 2, "urgency": 1, "guarantee": 1, "honest_job": -4, "honest_question": -3, "honest_local": -3, "reassurance": 1, "honest_joke": -2, "honest_disclaimer": -3},
+      "needs": ["rate", "amount", "task_pay", "offplatform", "pay_ask", "guarantee"],
+      "thresholds": {"low": 4, "medium": 6, "high": 8}
+    },
+    "romance": {
+      "detail": "Wording of romance scams: quick affection, a stock persona, a move to another app and a hardship that needs money.",
+      "anchors": ["persona", "affection", "hardship"],
+      "weights": {"persona": 2, "affection": 1, "hardship": 2, "offplatform": 2, "pay_ask": 2, "payment_means": 2, "secrecy": 1, "amount": 1, "crypto": 1, "trading": 1, "honest_question": -3, "honest_dev": -3, "reassurance": 1, "honest_debt": -3, "honest_joke": -2, "honest_disclaimer": -3},
+      "needs": ["offplatform", "pay_ask", "payment_means", "crypto", "trading", "secrecy"],
+      "bonuses": [{"all": ["persona", "offplatform"], "points": 1}],
+      "thresholds": {"low": 4, "medium": 6, "high": 8}
+    },
+    "giveaway": {
+      "detail": "Wording of giveaway scams: free money or crypto, a prize won, an airdrop to claim, send some and get more back.",
+      "anchors": ["giveaway", "winner", "send_get", "claim"],
+      "weights": {"giveaway": 2, "winner": 2, "claim": 2, "send_get": 4, "crypto": 1, "pay_ask": 2, "link": 2, "link_word": 1, "urgency": 1, "amount": 1, "multiplier": 1, "verify_action": 1, "payment_means": 1, "honest_question": -3, "honest_local": -3, "reassurance": 1, "honest_debt": -3, "honest_joke": -2, "honest_disclaimer": -3},
+      "needs": ["claim", "send_get", "pay_ask", "link", "link_word", "verify_action", "crypto", "payment_means"],
+      "thresholds": {"low": 4, "medium": 6, "high": 8}
+    },
+    "marketplace": {
+      "detail": "Wording of marketplace scams: overpayment, a courier who collects, a link to receive a payment, a deposit to hold an item.",
+      "anchors": ["market_trick"],
+      "weights": {"market_trick": 3, "marketplace": 1, "delivery": 1, "pay_ask": 1, "link": 2, "link_word": 1, "offplatform": 2, "payment_means": 1, "urgency": 1, "credential": 1, "verify_action": 1, "honest_question": -3, "honest_local": -3, "reassurance": 1, "honest_debt": -2, "honest_joke": -2, "honest_disclaimer": -3},
+      "needs": ["market_trick"],
+      "thresholds": {"low": 4, "medium": 6, "high": 8}
+    },
+    "impersonation": {
+      "detail": "Wording of impersonation scams: someone claiming to be support, a bank, a courier or an administrator asks for a code, a password, a verification or a payment.",
+      "anchors": ["credential_request", "authority", "pretext"],
+      "weights": {"credential_request": 3, "pretext": 3, "credential": 1, "authority": 2, "brand": 1, "pay_ask": 1, "payment_means": 2, "account_threat": 1, "verify_action": 1, "urgency": 1, "secrecy": 1, "deadline": 1, "honest_service": -4, "honest_question": -3, "honest_local": -3, "honest_debt": -3, "claimed_identity": 2},
+      "needs": ["credential_request", "pay_ask", "payment_means", "credential", "pretext", "account_threat", "secrecy", "offplatform"],
+      "thresholds": {"low": 4, "medium": 6, "high": 8}
+    },
+    "phishing": {
+      "detail": "Wording of phishing: an account said to be suspended, locked or at risk, and a link to verify or restore it.",
+      "anchors": ["account_threat", "verify_action"],
+      "weights": {"account_threat": 2, "verify_action": 2, "link": 3, "link_word": 1, "brand": 1, "authority": 1, "urgency": 1, "deadline": 1, "credential": 1, "delivery": 1, "honest_service": -4, "honest_question": -3, "honest_local": -3, "honest_debt": -3, "claimed_identity": 1},
+      "needs": ["link", "link_word"],
+      "bonuses": [{"all": ["account_threat", "link"], "points": 1}],
+      "thresholds": {"low": 4, "medium": 6, "high": 8}
+    },
+    "adult": {
+      "detail": "Wording of adverts for explicit or escort services.",
+      "anchors": ["adult", "adult_offer"],
+      "weights": {"adult": 3, "adult_offer": 2, "offplatform": 2, "link": 1, "link_word": 1, "amount": 1, "rate": 1, "pay_ask": 1, "honest_question": -3, "honest_local": -3},
+      "needs": ["adult_offer", "offplatform", "link", "link_word", "amount", "rate", "pay_ask"],
+      "thresholds": {"low": 4, "medium": 6, "high": 8}
+    },
+    "account_sale": {
+      "detail": "Wording used to sell or buy accounts, followers, likes or logins.",
+      "anchors": ["account_sale"],
+      "weights": {"account_sale": 3, "bulk": 2, "amount": 1, "offplatform": 1, "payment_means": 1, "crypto": 1, "link": 1, "pay_ask": 1, "urgency": 1, "credential": 1, "honest_question": -3, "honest_local": -3, "honest_service": -3, "reassurance": 1, "honest_disclaimer": -3},
+      "needs": ["bulk", "amount", "pay_ask", "offplatform", "payment_means", "crypto", "credential"],
+      "thresholds": {"low": 4, "medium": 6, "high": 8}
+    },
+    "extortion": {
+      "detail": "Wording of extortion: a claim to hold recordings or data about the reader and a threat to send them out unless paid.",
+      "anchors": ["extortion_evidence", "extortion_threat"],
+      "weights": {"extortion_evidence": 3, "extortion_threat": 3, "crypto": 1, "pay_ask": 2, "deadline": 2, "amount": 1, "secrecy": 1, "payment_means": 1, "honest_question": -4, "honest_debt": -3, "honest_joke": -2, "claimed_identity": 1},
+      "needs": ["pay_ask", "deadline", "crypto", "amount", "payment_means", "extortion_threat", "offplatform", "urgency"],
+      "thresholds": {"low": 4, "medium": 6, "high": 8}
+    }
+  }
+}

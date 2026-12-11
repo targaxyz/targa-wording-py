@@ -1,0 +1,7 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  ci:
+    uses: targaxyz/.github/.github/workflows/python-ci.yml@main
